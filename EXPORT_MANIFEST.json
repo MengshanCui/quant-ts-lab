@@ -1,0 +1,90 @@
+{
+  "prepared_on": "2026-12-08",
+  "scope": "public code and synthetic examples only",
+  "files": {
+    ".gitignore": {
+      "sha256": "c9c78b34551bb9ef187b92f1c5cf8a5f07edb3479216f3d3f7f2dc886abeb589",
+      "bytes": 234
+    },
+    "PROVENANCE.md": {
+      "sha256": "1bd8833ebd911acc8421ba889b15c3824733d11dd5279e16e26963552b703f0b",
+      "bytes": 957
+    },
+    "README.md": {
+      "sha256": "8ff9d6f51e3465592d6d1ed849272b7cd1c757860256a02f826768d488c4d7af",
+      "bytes": 3301
+    },
+    "THIRD_PARTY_NOTICES.md": {
+      "sha256": "aaef285d901cee66c1df34468b4d17bbb627139888d26047241d4544a9a2c65c",
+      "bytes": 1183
+    },
+    "VERIFICATION.md": {
+      "sha256": "781e8e63f8e4e64724e38e91246dfaf0a6330f35cb916d772c1117f328668775",
+      "bytes": 1337
+    },
+    "docs/CI.md": {
+      "sha256": "5ba446013ca9b4e4a3a59dd8e6e4554de45da9e35f168eb3284a2511dbc05ffa",
+      "bytes": 483
+    },
+    "docs/architecture.png": {
+      "sha256": "b905d505c54914a038111bebbc5ca7777d489b6ac473b2ebf68c826b74db29b8",
+      "bytes": 144432
+    },
+    "docs/architecture.svg": {
+      "sha256": "72a2fde8056c6ddfcdf9edc5968ab9f8563db85784249dca923fd20f10512808",
+      "bytes": 7208
+    },
+    "docs/ci-example.yml": {
+      "sha256": "c89733bb0a5dca1164cfe15b68b61120d821944f40dff16886c711c3812d6ce6",
+      "bytes": 532
+    },
+    "docs/demo-output.json": {
+      "sha256": "5952fe37f2b7cdf56ffbb251059d7ff0eaf1c42caa718c9363c543cf0c63403b",
+      "bytes": 1183
+    },
+    "docs/test-output.txt": {
+      "sha256": "96a771458b9b1503e7c41623b2d94db86603ee96f3d7500cb68cdb46e79d6a7d",
+      "bytes": 1170
+    },
+    "examples/synthetic_labels.csv": {
+      "sha256": "6a071cc8fd9ab2d70b12af307655fc91fef9740c5aeabac544d91d49450fc6dd",
+      "bytes": 221
+    },
+    "licenses/Qlib-MIT.txt": {
+      "sha256": "3d4ada4e04d153d74f5bc4e5e6aebd12ef20077716529c36089dc07f14fd0dcf",
+      "bytes": 1137
+    },
+    "pyproject.toml": {
+      "sha256": "8b653ff3de55e5758c540cfac34fc5fcc95e40e42fab2157f963b26b97c66434",
+      "bytes": 355
+    },
+    "requirements.txt": {
+      "sha256": "75d921453382ce525203aee005fd139fc637fe09741a803915efae2505d233f8",
+      "bytes": 41
+    },
+    "src/quant_ts_lab/__init__.py": {
+      "sha256": "57d0cf09d998e0a28ecc7c02dd5961914806a2d47ff40f050b0939d0f1008237",
+      "bytes": 275
+    },
+    "src/quant_ts_lab/demo.py": {
+      "sha256": "3c35ec97c8f132564a103430dad545f94a28e13f93ee322e096041569efa1de0",
+      "bytes": 1219
+    },
+    "src/quant_ts_lab/encoder.py": {
+      "sha256": "f18b33e39d2afefef3408f6898793f89913dd2c9e9493527868f8b7a833b6b89",
+      "bytes": 1970
+    },
+    "src/quant_ts_lab/model.py": {
+      "sha256": "e0a761233553f0f8a2d212838581db4c981e1f08b465b0f2354981ef260b38d1",
+      "bytes": 9246
+    },
+    "src/quant_ts_lab/targets.py": {
+      "sha256": "bc2fb43790aea1b57cf5d5326b7ba94bafa0ae2bc56f514940fd9e80fff8faf2",
+      "bytes": 2770
+    },
+    "tests/test_core.py": {
+      "sha256": "8f6eef98e6a9054ee48b89a671d5937b1c5b97fccb149bef63ac668d8e092c81",
+      "bytes": 4968
+    }
+  }
+}

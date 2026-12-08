@@ -1,0 +1,65 @@
+{
+  "input": "synthetic",
+  "training_performed": false,
+  "predictive_performance_measured": false,
+  "models": [
+    {
+      "variant": "original",
+      "parameters": 46786,
+      "probability_shape": [
+        4
+      ],
+      "rank_score_shape": [
+        4
+      ],
+      "readout_dim": 64,
+      "attention_sums": null
+    },
+    {
+      "variant": "layernorm",
+      "parameters": 46914,
+      "probability_shape": [
+        4
+      ],
+      "rank_score_shape": [
+        4
+      ],
+      "readout_dim": 64,
+      "attention_sums": null
+    },
+    {
+      "variant": "attention",
+      "parameters": 49026,
+      "probability_shape": [
+        4
+      ],
+      "rank_score_shape": [
+        4
+      ],
+      "readout_dim": 128,
+      "attention_sums": [
+        1.0,
+        0.9999999403953552,
+        1.0,
+        0.9999999403953552
+      ]
+    },
+    {
+      "variant": "combined",
+      "parameters": 49154,
+      "probability_shape": [
+        4
+      ],
+      "rank_score_shape": [
+        4
+      ],
+      "readout_dim": 128,
+      "attention_sums": [
+        1.0,
+        0.9999999403953552,
+        0.9999999403953552,
+        0.9999999403953552
+      ]
+    }
+  ]
+}

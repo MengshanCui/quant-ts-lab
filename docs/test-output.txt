@@ -1,0 +1,13 @@
+test_degenerate_cross_section_does_not_invent_rank_order (test_core.LabelContractTests.test_degenerate_cross_section_does_not_invent_rank_order) ... ok
+test_full_date_ties_unknowns_and_raw_direction (test_core.LabelContractTests.test_full_date_ties_unknowns_and_raw_direction) ... ok
+test_reject_incomplete_groups_and_final_test (test_core.LabelContractTests.test_reject_incomplete_groups_and_final_test) ... ok
+test_all_variants_shapes_and_parameter_counts (test_core.ModelContractTests.test_all_variants_shapes_and_parameter_counts) ... ok
+test_attention_is_normalized_over_time_and_readout_order (test_core.ModelContractTests.test_attention_is_normalized_over_time_and_readout_order) ... ok
+test_extra_attention_initialization_preserves_global_rng (test_core.ModelContractTests.test_extra_attention_initialization_preserves_global_rng) ... ok
+test_layernorm_does_not_mix_samples (test_core.ModelContractTests.test_layernorm_does_not_mix_samples) ... ok
+test_reject_invalid_inputs_and_outputs (test_core.ModelContractTests.test_reject_invalid_inputs_and_outputs) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.087s
+
+OK

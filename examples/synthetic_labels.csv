@@ -1,0 +1,5 @@
+record_id,role,signal_date,actual_gross,label_known,up_label
+synthetic-a,train,2025-01-02,0.01,True,1
+synthetic-b,train,2025-01-02,0.02,True,1
+synthetic-c,train,2025-01-02,0.02,True,1
+synthetic-d,train,2025-01-02,,False,

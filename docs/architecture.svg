@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="840" viewBox="0 0 1200 840" role="img" aria-labelledby="title desc">
+<title id="title">Quant TS Lab | controlled model extract</title>
+<desc id="desc">Actual forward structure. Optional components define four variants; no performance claim.</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10" fill="#526781"/></marker></defs>
+<rect width="1200" height="840" fill="#f5f7fc"/>
+<text x="44" y="48" font-family="Arial,sans-serif" font-size="28" font-weight="700" fill="#16253d">Quant TS Lab | controlled model extract</text>
+<text x="44" y="78" font-family="Arial,sans-serif" font-size="16" fill="#526781">Actual forward structure. Optional components define four variants; no performance claim.</text>
+<rect x="44" y="112" width="250" height="90" rx="12" fill="#e5efff" stroke="#bbcbe0"/>
+<text x="62" y="140" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#16253d">Synthetic input</text>
+<text x="62" y="165" font-family="Arial,sans-serif" font-size="15" fill="#344966">[N, 60 time steps, 5 features]</text>
+<rect x="360" y="112" width="340" height="90" rx="12" fill="#e5efff" stroke="#bbcbe0"/>
+<text x="378" y="140" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#16253d">CNN front</text>
+<text x="378" y="165" font-family="Arial,sans-serif" font-size="15" fill="#344966">Conv1d 5 → 64, kernel 3</text>
+<text x="378" y="188" font-family="Arial,sans-serif" font-size="15" fill="#344966">ReLU → MaxPool1d 2 → [N,64,30]</text>
+<path d="M294 157L360 157" stroke="#526781" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="766" y="112" width="380" height="90" rx="12" fill="#e5efff" stroke="#bbcbe0"/>
+<text x="784" y="140" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#16253d">CNN temporal</text>
+<text x="784" y="165" font-family="Arial,sans-serif" font-size="15" fill="#344966">Conv1d 64 → 64, kernel 3</text>
+<text x="784" y="188" font-family="Arial,sans-serif" font-size="15" fill="#344966">ReLU → transpose to [N,30,64]</text>
+<path d="M700 157L766 157" stroke="#526781" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="766" y="252" width="380" height="110" rx="12" fill="#ece8ff" stroke="#bbcbe0"/>
+<text x="784" y="280" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#16253d">Optional interface LayerNorm</text>
+<text x="784" y="305" font-family="Arial,sans-serif" font-size="15" fill="#344966">LayerNorm over 64 features per sample/time</text>
+<text x="784" y="328" font-family="Arial,sans-serif" font-size="15" fill="#344966">original / attention: Identity</text>
+<text x="784" y="351" font-family="Arial,sans-serif" font-size="15" fill="#344966">layernorm / combined: affine LayerNorm</text>
+<path d="M956 202L956 252" stroke="#526781" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="360" y="252" width="340" height="110" rx="12" fill="#e5efff" stroke="#bbcbe0"/>
+<text x="378" y="280" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#16253d">One-layer LSTM</text>
+<text x="378" y="305" font-family="Arial,sans-serif" font-size="15" fill="#344966">input 64 → hidden 64</text>
+<text x="378" y="328" font-family="Arial,sans-serif" font-size="15" fill="#344966">sequence [N,30,64]</text>
+<path d="M766 307L700 307" stroke="#526781" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="44" y="252" width="250" height="110" rx="12" fill="#e5efff" stroke="#bbcbe0"/>
+<text x="62" y="280" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#16253d">Readout: last state</text>
+<text x="62" y="305" font-family="Arial,sans-serif" font-size="15" fill="#344966">original / layernorm</text>
+<text x="62" y="328" font-family="Arial,sans-serif" font-size="15" fill="#344966">last hidden [N,64]</text>
+<path d="M360 307L294 307" stroke="#526781" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="360" y="414" width="786" height="115" rx="12" fill="#ece8ff" stroke="#bbcbe0"/>
+<text x="378" y="442" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#16253d">Optional temporal attention + concatenation</text>
+<text x="378" y="467" font-family="Arial,sans-serif" font-size="15" fill="#344966">attention / combined: Linear64→32 → Dropout0 → Tanh → Linear32→1 → Softmax(time)</text>
+<text x="378" y="490" font-family="Arial,sans-serif" font-size="15" fill="#344966">Weighted sum of sequence; concatenate [last state, weighted state] → [N,128]</text>
+<text x="378" y="513" font-family="Arial,sans-serif" font-size="15" fill="#344966">Attention design adapted from Qlib MIT; this is not full ALSTM.</text>
+<path d="M530 362L530 414" stroke="#526781" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="44" y="414" width="250" height="115" rx="12" fill="#e5efff" stroke="#bbcbe0"/>
+<text x="62" y="442" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#16253d">Shared dropout</text>
+<text x="62" y="467" font-family="Arial,sans-serif" font-size="15" fill="#344966">Dropout 0.1</text>
+<text x="62" y="490" font-family="Arial,sans-serif" font-size="15" fill="#344966">64 or 128 readout features</text>
+<path d="M169 362L169 414" stroke="#526781" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M360 471L294 471" stroke="#526781" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="44" y="584" width="450" height="90" rx="12" fill="#e5efff" stroke="#bbcbe0"/>
+<text x="62" y="612" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#16253d">Direction head</text>
+<text x="62" y="637" font-family="Arial,sans-serif" font-size="15" fill="#344966">Linear → up_logit → sigmoid</text>
+<text x="62" y="660" font-family="Arial,sans-serif" font-size="15" fill="#344966">Uncalibrated p_up; no trading rule</text>
+<rect x="558" y="584" width="588" height="90" rx="12" fill="#e5efff" stroke="#bbcbe0"/>
+<text x="576" y="612" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#16253d">Ranking head</text>
+<text x="576" y="637" font-family="Arial,sans-serif" font-size="15" fill="#344966">Linear → label2_score</text>
+<text x="576" y="660" font-family="Arial,sans-serif" font-size="15" fill="#344966">Dimensionless score; not a return or probability</text>
+<path d="M145 529L145 584" stroke="#526781" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M250 529L720 584" stroke="#526781" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="44" y="724" width="1102" height="80" rx="12" fill="#fff2d9" stroke="#bbcbe0"/>
+<text x="62" y="752" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#16253d">Separate supervised-label transform</text>
+<text x="62" y="777" font-family="Arial,sans-serif" font-size="15" fill="#344966">Full eligible date/role cross section → average rank → 3.46 × (rank / N − 0.5)</text>
+<text x="62" y="800" font-family="Arial,sans-serif" font-size="15" fill="#344966">Unknown/degenerate outcomes remain unknown. Labels are never model input features.</text>
+</svg>
